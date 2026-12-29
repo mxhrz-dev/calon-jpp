@@ -2473,3 +2473,590 @@ button:focus-visible {
     }
 
 }
+
+
+
+/* =========================================
+   24. MOBILE USABILITY REFINEMENTS
+   Additional responsive fixes — original design preserved
+========================================= */
+
+/* Prevent fixed header from covering section headings */
+html {
+    scroll-padding-top: 82px;
+}
+
+section[id] {
+    scroll-margin-top: 82px;
+}
+
+/* Make tap targets comfortable */
+.nav-link,
+.nav-vote,
+.btn,
+.back-to-top {
+    -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 700px) {
+
+    .container {
+        width: min(100% - 36px, 560px);
+    }
+
+    /* Header and mobile navigation */
+    .header,
+    .header.scrolled {
+        height: 68px;
+    }
+
+    .navbar {
+        min-height: 68px;
+    }
+
+    .brand-logos {
+        gap: 8px;
+        max-width: calc(100% - 55px);
+    }
+
+    .brand-logos .logo-kpt {
+        width: clamp(82px, 25vw, 105px);
+        height: 34px;
+    }
+
+    .brand-logos .logo-politeknik {
+        width: clamp(54px, 17vw, 68px);
+        height: 34px;
+    }
+
+    .logo-divider {
+        height: 25px;
+    }
+
+    .menu-toggle {
+        min-width: 44px;
+        min-height: 44px;
+        display: grid;
+        place-content: center;
+        padding: 7px;
+    }
+
+    .menu-toggle span {
+        width: 24px;
+        margin: 4px 0;
+    }
+
+    .nav-menu {
+        top: 68px;
+        max-height: calc(100dvh - 68px);
+        overflow-y: auto;
+        padding: 18px 20px 22px;
+        gap: 0;
+    }
+
+    .nav-link {
+        display: block;
+        min-height: 44px;
+        padding: 11px 2px;
+        font-size: 12px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-link::after {
+        display: none;
+    }
+
+    .nav-vote {
+        display: block;
+        min-height: 46px;
+        margin-top: 14px;
+        padding: 13px 16px;
+        font-size: 11px;
+    }
+
+    /* Hero: reduce excess height and improve text wrapping */
+    .hero {
+        padding-top: 105px;
+    }
+
+    .hero-container {
+        gap: 34px;
+        padding-bottom: 88px;
+    }
+
+    .election-label {
+        gap: 9px;
+        margin-bottom: 18px;
+        font-size: 9px;
+        letter-spacing: 1.5px;
+        line-height: 1.6;
+    }
+
+    .label-line {
+        flex: 0 0 24px;
+        width: 24px;
+    }
+
+    .hero-institution {
+        font-size: 10px;
+        letter-spacing: 1px;
+        line-height: 1.6;
+    }
+
+    .hero-polytechnic {
+        font-size: 9px;
+        letter-spacing: 0.7px;
+        line-height: 1.6;
+        margin-bottom: 18px;
+    }
+
+    .hero h1 {
+        font-size: clamp(36px, 10vw, 48px);
+        letter-spacing: -1.5px;
+        line-height: 1.12;
+        margin-bottom: 16px;
+        overflow-wrap: anywhere;
+    }
+
+    .hero-course {
+        font-size: 10px;
+        letter-spacing: 0.6px;
+    }
+
+    .candidate-position {
+        gap: 10px;
+        margin-top: 18px;
+        font-size: 10px;
+        letter-spacing: 1px;
+        line-height: 1.6;
+    }
+
+    .position-line {
+        flex: 0 0 3px;
+        height: 22px;
+    }
+
+    .hero-slogan {
+        margin-top: 22px;
+        padding: 13px 14px;
+        gap: 8px;
+    }
+
+    .quote-mark {
+        flex: 0 0 auto;
+        font-size: 32px;
+    }
+
+    .hero-slogan p {
+        font-size: 10px;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+    }
+
+    .hero-actions {
+        gap: 10px;
+        margin-top: 25px;
+    }
+
+    .btn {
+        min-height: 46px;
+        padding: 13px 17px;
+        font-size: 10px;
+    }
+
+    /* Candidate image: avoid an overly tall image on phones */
+    .hero-image-wrapper {
+        width: calc(100% - 12px);
+        max-width: 390px;
+        margin: 0 auto;
+    }
+
+    .image-decoration {
+        top: -10px;
+        right: -10px;
+    }
+
+    .hero-image {
+        height: clamp(300px, 105vw, 410px);
+    }
+
+    .hero-image img {
+        object-position: center 18%;
+    }
+
+    .candidate-image-caption {
+        padding: 13px 16px;
+        gap: 11px;
+    }
+
+    .candidate-image-caption h3 {
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    .candidate-image-caption p {
+        font-size: 8px;
+        line-height: 1.6;
+    }
+
+    .hero-bottom-inner {
+        padding: 12px 0;
+        line-height: 1.7;
+        letter-spacing: 0.8px;
+    }
+
+    /* Consistent section spacing */
+    .section {
+        padding: 62px 0;
+    }
+
+    .section-heading {
+        margin-bottom: 32px;
+    }
+
+    .section-subtitle {
+        font-size: 9px;
+        letter-spacing: 1.8px;
+    }
+
+    .section-heading h2 {
+        font-size: clamp(27px, 8vw, 34px);
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+    }
+
+    .section-description {
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    /* Profile */
+    .about-grid {
+        gap: 34px;
+    }
+
+    .about-image {
+        width: calc(100% - 12px);
+        max-width: 350px;
+        height: clamp(300px, 100vw, 390px);
+    }
+
+    .about-image::after {
+        top: 10px;
+        left: 10px;
+    }
+
+    .about-image-label {
+        left: -8px;
+        bottom: 14px;
+        padding: 9px 14px;
+        font-size: 9px;
+    }
+
+    .about-content h3 {
+        font-size: clamp(27px, 8vw, 32px);
+        line-height: 1.2;
+    }
+
+    .about-course {
+        font-size: 9px;
+        line-height: 1.7;
+        margin-bottom: 18px;
+    }
+
+    .about-text {
+        font-size: 12px;
+        line-height: 1.85;
+        text-align: left;
+    }
+
+    .about-signature {
+        margin-top: 22px;
+    }
+
+    /* Experience cards: two columns, then one on very narrow screens */
+    .experience-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .experience-card {
+        min-width: 0;
+        padding: 17px 14px;
+    }
+
+    .experience-number {
+        top: 8px;
+        right: 10px;
+        font-size: 21px;
+    }
+
+    .experience-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 19px;
+        margin-bottom: 14px;
+    }
+
+    .experience-card h3 {
+        font-size: 12px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .experience-card p {
+        font-size: 10px;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+    }
+
+    .experience-wide {
+        grid-column: 1 / -1;
+    }
+
+    /* Manifesto cards */
+    .manifesto-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .manifesto-card,
+    .featured-manifesto {
+        min-width: 0;
+        padding: 21px 18px;
+    }
+
+    .manifesto-top {
+        padding-bottom: 15px;
+    }
+
+    .manifesto-number {
+        font-size: 29px;
+    }
+
+    .manifesto-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 20px;
+    }
+
+    .manifesto-content {
+        padding-top: 17px;
+    }
+
+    .manifesto-content h3 {
+        font-size: 18px;
+        line-height: 1.4;
+    }
+
+    .manifesto-content p {
+        font-size: 11px;
+        line-height: 1.8;
+    }
+
+    .manifesto-content li {
+        font-size: 11px;
+        line-height: 1.75;
+        padding: 10px 0 10px 19px;
+        overflow-wrap: anywhere;
+    }
+
+    /* Commitment and quote */
+    .commitment-section {
+        padding: 62px 0;
+    }
+
+    .commitment-container {
+        gap: 28px;
+    }
+
+    .commitment-content h2 {
+        font-size: clamp(27px, 8vw, 33px);
+        line-height: 1.35;
+    }
+
+    .commitment-content > p {
+        font-size: 12px;
+    }
+
+    .commitment-points div {
+        align-items: flex-start;
+        gap: 12px;
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    .commitment-quote {
+        padding: 23px 20px;
+    }
+
+    .big-quote {
+        font-size: 55px;
+    }
+
+    .commitment-quote h3 {
+        font-size: clamp(19px, 6vw, 23px);
+        line-height: 1.5;
+    }
+
+    /* Voting steps */
+    .vote-box {
+        padding: 22px 17px;
+    }
+
+    .vote-step {
+        gap: 13px;
+        padding: 13px 0;
+    }
+
+    .step-number {
+        flex: 0 0 40px;
+        min-width: 40px;
+        height: 40px;
+        font-size: 15px;
+    }
+
+    .vote-step h3 {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .vote-step p {
+        font-size: 11px;
+        line-height: 1.75;
+        overflow-wrap: anywhere;
+    }
+
+    .step-divider {
+        margin-left: 19px;
+    }
+
+    .vote-button {
+        min-height: 48px;
+        padding: 14px;
+        font-size: 10px;
+    }
+
+    .vote-note {
+        font-size: 10px;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+    }
+
+    /* Final call-to-action */
+    .final-section {
+        padding: 62px 0;
+    }
+
+    .final-content h2 {
+        font-size: clamp(27px, 8vw, 36px);
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    .final-content > p {
+        font-size: 9px;
+        line-height: 1.7;
+    }
+
+    .final-content h3 {
+        font-size: 15px;
+        overflow-wrap: anywhere;
+    }
+
+    .final-course {
+        font-size: 9px;
+        line-height: 1.7;
+    }
+
+    .btn-light {
+        min-height: 48px;
+    }
+
+    /* Footer and back-to-top */
+    .footer {
+        padding: 23px 0;
+    }
+
+    .footer-content {
+        gap: 12px;
+        align-items: center;
+    }
+
+    .footer-brand h3 {
+        font-size: 20px;
+    }
+
+    .footer-brand p,
+    .footer-copy p {
+        font-size: 8px;
+        line-height: 1.7;
+    }
+
+    .back-to-top {
+        right: 14px;
+        bottom: 14px;
+        width: 42px;
+        height: 42px;
+    }
+
+    /* Avoid motion effects on touch devices */
+    .experience-card:hover,
+    .manifesto-card:hover,
+    .btn-primary:hover,
+    .btn-light:hover {
+        transform: none;
+    }
+}
+
+/* Narrow phones */
+@media (max-width: 390px) {
+
+    .container {
+        width: calc(100% - 30px);
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+    }
+
+    .experience-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .experience-wide {
+        grid-column: auto;
+    }
+
+    .hero-image {
+        height: 310px;
+    }
+
+    .about-image {
+        height: 310px;
+    }
+
+    .candidate-position {
+        align-items: flex-start;
+    }
+}
+
+/* Reduced motion and reveal fallback */
+@media (prefers-reduced-motion: reduce) {
+    .nav-menu,
+    .experience-card,
+    .manifesto-card,
+    .btn,
+    .back-to-top {
+        transition: none !important;
+    }
+}
