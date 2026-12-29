@@ -1,0 +1,3062 @@
+
+/* =========================================
+   ADLIN MUKHRIZ | JPP 2027
+   CORPORATE & OFFICIAL
+========================================= */
+
+
+/* =========================================
+   1. ROOT VARIABLES
+========================================= */
+
+:root {
+
+    --navy: #17243D;
+    --navy-light: #263651;
+    --navy-dark: #101A2D;
+
+    --red: #AD2938;
+    --red-dark: #90202E;
+
+    --gold: #C6A24A;
+    --gold-light: #E4CA83;
+
+    --white: #F4F5F7;
+    --white-card: #F8F9FB;
+
+    --light: #EAEDF2;
+
+    --dark: #273142;
+    --gray: #697386;
+    --gray-light: #AAB3C1;
+
+    --border: #DDE1E8;
+
+    --font-main: 'Inter', sans-serif;
+
+}
+
+
+/* =========================================
+   2. RESET
+========================================= */
+
+* {
+
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+html {
+
+    scroll-behavior: smooth;
+
+    scroll-padding-top: 100px;
+
+}
+
+body {
+
+    font-family: var(--font-main);
+
+    background: var(--white);
+
+    color: var(--dark);
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    overflow-x: hidden;
+
+    -webkit-font-smoothing: antialiased;
+
+}
+
+a {
+
+    text-decoration: none;
+
+    color: inherit;
+
+}
+
+img {
+
+    display: block;
+
+    max-width: 100%;
+
+}
+
+button {
+
+    font-family: inherit;
+
+}
+
+.container {
+
+    width: min(1180px, 90%);
+
+    margin: 0 auto;
+
+}
+
+section[id] {
+
+    scroll-margin-top: 90px;
+
+}
+
+
+/* =========================================
+   3. HEADER
+========================================= */
+
+.header {
+
+    width: 100%;
+
+    height: 88px;
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    z-index: 1000;
+
+    background: #F8F9FB;
+
+    border-bottom: 1px solid var(--border);
+
+    transition: height 0.3s ease,
+                box-shadow 0.3s ease;
+
+}
+
+.header.scrolled {
+
+    height: 74px;
+
+    box-shadow: 0 5px 25px rgba(16, 27, 53, 0.09);
+
+}
+
+.navbar {
+
+    height: 100%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+}
+
+
+/* =========================================
+   4. LOGOS
+========================================= */
+
+.brand-logos {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    flex-shrink: 0;
+
+}
+
+.brand-logos img {
+
+    display: block;
+
+    object-fit: contain;
+
+    max-width: 100%;
+
+}
+
+.brand-logos .logo-kpt {
+
+    width: 145px;
+
+    height: 49px;
+
+    object-fit: contain;
+
+}
+
+.brand-logos .logo-politeknik {
+
+    width: 92px;
+
+    height: 49px;
+
+    object-fit: contain;
+
+}
+
+.logo-divider {
+
+    width: 1px;
+
+    height: 38px;
+
+    background: #D2D7E0;
+
+}
+
+
+/* =========================================
+   5. NAVIGATION
+========================================= */
+
+.nav-menu {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 27px;
+
+}
+
+.nav-link {
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    color: var(--navy);
+
+    letter-spacing: 0.5px;
+
+    position: relative;
+
+    transition: color 0.3s;
+
+}
+
+.nav-link:hover,
+.nav-link.active {
+
+    color: var(--red);
+
+}
+
+.nav-link:not(.nav-vote)::after {
+
+    content: "";
+
+    position: absolute;
+
+    bottom: -8px;
+
+    left: 0;
+
+    width: 0;
+
+    height: 2px;
+
+    background: var(--red);
+
+    transition: width 0.3s;
+
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+
+    width: 100%;
+
+}
+
+.nav-vote {
+
+    background: var(--red);
+
+    color: #FFFFFF;
+
+    padding: 11px 17px;
+
+    border-radius: 3px;
+
+}
+
+.nav-vote:hover {
+
+    background: var(--navy);
+
+    color: #FFFFFF;
+
+}
+
+
+/* =========================================
+   6. MOBILE MENU
+========================================= */
+
+.menu-toggle {
+
+    display: none;
+
+    border: none;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    padding: 8px;
+
+}
+
+.menu-toggle span {
+
+    display: block;
+
+    width: 25px;
+
+    height: 2px;
+
+    background: var(--navy);
+
+    margin: 6px 0;
+
+    transition: 0.3s;
+
+}
+
+
+/* =========================================
+   7. HERO SECTION
+========================================= */
+
+.hero {
+
+    min-height: 760px;
+
+    padding-top: 145px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background: var(--navy);
+
+    color: #E8EBF1;
+
+}
+
+.hero-background {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+        radial-gradient(
+            circle at 85% 30%,
+            rgba(198, 162, 74, 0.09),
+            transparent 35%
+        ),
+
+        linear-gradient(
+            120deg,
+            #17243D 0%,
+            #22324F 100%
+        );
+
+}
+
+.hero-background::after {
+
+    content: "";
+
+    position: absolute;
+
+    right: -180px;
+
+    top: 80px;
+
+    width: 550px;
+
+    height: 550px;
+
+    border: 1px solid rgba(255,255,255,0.07);
+
+    border-radius: 50%;
+
+}
+
+.hero-container {
+
+    position: relative;
+
+    z-index: 2;
+
+    display: grid;
+
+    grid-template-columns: 1.1fr 0.9fr;
+
+    align-items: center;
+
+    gap: 70px;
+
+    padding-bottom: 100px;
+
+}
+
+
+/* HERO TEXT */
+
+.election-label {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    color: var(--gold-light);
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 2.5px;
+
+    margin-bottom: 25px;
+
+}
+
+.label-line {
+
+    width: 35px;
+
+    height: 2px;
+
+    background: var(--gold);
+
+}
+
+.hero-institution {
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+    color: #D4DAE5;
+
+    margin-bottom: 5px;
+
+}
+
+.hero-polytechnic {
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    letter-spacing: 1.3px;
+
+    color: #AEBACD;
+
+    margin-bottom: 22px;
+
+}
+
+.hero h1 {
+
+    font-size: clamp(39px, 5vw, 62px);
+
+    font-weight: 800;
+
+    letter-spacing: -2px;
+
+    line-height: 1.15;
+
+    margin-bottom: 22px;
+
+    color: #F0F1F4;
+
+}
+
+.hero h1 span {
+
+    display: block;
+
+    color: var(--gold-light);
+
+}
+
+.hero-course {
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.1px;
+
+    color: #CBD2DE;
+
+    line-height: 1.8;
+
+}
+
+.candidate-position {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 25px;
+
+    color: #F0F1F4;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.8px;
+
+}
+
+.position-line {
+
+    height: 25px;
+
+    width: 4px;
+
+    background: var(--red);
+
+}
+
+
+/* HERO SLOGAN */
+
+.hero-slogan {
+
+    margin-top: 28px;
+
+    padding: 17px 20px;
+
+    border-left: 3px solid var(--gold);
+
+    background: rgba(255,255,255,0.06);
+
+    display: flex;
+
+    gap: 12px;
+
+    align-items: center;
+
+}
+
+.quote-mark {
+
+    color: var(--gold);
+
+    font-family: Georgia, serif;
+
+    font-size: 43px;
+
+    line-height: 1;
+
+}
+
+.hero-slogan p {
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.6px;
+
+    line-height: 1.9;
+
+    color: #E3E7EF;
+
+}
+
+.hero-slogan strong {
+
+    color: var(--gold-light);
+
+}
+
+
+/* HERO BUTTONS */
+
+.hero-actions {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 13px;
+
+    margin-top: 33px;
+
+}
+
+.btn {
+
+    display: inline-flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 14px 23px;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.8px;
+
+    border-radius: 3px;
+
+    transition: 0.3s;
+
+}
+
+.btn-primary {
+
+    background: var(--red);
+
+    color: #FFFFFF;
+
+}
+
+.btn-primary:hover {
+
+    background: var(--gold);
+
+    color: var(--navy);
+
+    transform: translateY(-3px);
+
+}
+
+.btn-outline {
+
+    border: 1px solid rgba(255,255,255,0.35);
+
+    color: #E8EBF1;
+
+}
+
+.btn-outline:hover {
+
+    background: #E8EBF1;
+
+    color: var(--navy);
+
+}
+
+
+/* =========================================
+   8. HERO IMAGE
+========================================= */
+
+.hero-image-wrapper {
+
+    position: relative;
+
+    width: 100%;
+
+    max-width: 420px;
+
+    margin-left: auto;
+
+}
+
+.image-decoration {
+
+    position: absolute;
+
+    top: -18px;
+
+    right: -18px;
+
+    width: 100%;
+
+    height: 100%;
+
+    border: 2px solid var(--gold);
+
+    z-index: 0;
+
+}
+
+.hero-image {
+
+    position: relative;
+
+    z-index: 1;
+
+    height: 510px;
+
+    background: #263651;
+
+    overflow: hidden;
+
+}
+
+.hero-image img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center 20%;
+
+}
+
+.candidate-image-caption {
+
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    background: var(--red);
+
+    padding: 17px 22px;
+
+    margin-top: -2px;
+
+}
+
+.caption-line {
+
+    width: 3px;
+
+    height: 40px;
+
+    background: var(--gold);
+
+}
+
+.candidate-image-caption h3 {
+
+    font-size: 16px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.7px;
+
+}
+
+.candidate-image-caption p {
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.8px;
+
+    color: #E9D9DB;
+
+}
+
+
+/* =========================================
+   9. HERO BOTTOM
+========================================= */
+
+.hero-bottom {
+
+    position: absolute;
+
+    bottom: 0;
+
+    width: 100%;
+
+    background: rgba(0,0,0,0.16);
+
+    border-top: 1px solid rgba(255,255,255,0.09);
+
+}
+
+.hero-bottom-inner {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    padding: 17px 0;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.3px;
+
+    color: #BAC4D4;
+
+}
+
+
+/* =========================================
+   10. GENERAL SECTIONS
+========================================= */
+
+.section {
+
+    padding: 100px 0;
+
+}
+
+.section-heading {
+
+    text-align: center;
+
+    margin-bottom: 58px;
+
+}
+
+.section-subtitle {
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 2.5px;
+
+    color: var(--red);
+
+}
+
+.section-heading h2 {
+
+    color: var(--navy);
+
+    font-size: clamp(31px, 4vw, 42px);
+
+    font-weight: 800;
+
+    letter-spacing: -1.3px;
+
+    margin-top: 10px;
+
+    line-height: 1.3;
+
+}
+
+.section-heading h2 span {
+
+    color: var(--red);
+
+}
+
+.heading-line {
+
+    width: 50px;
+
+    height: 3px;
+
+    background: var(--gold);
+
+    margin: 18px auto;
+
+}
+
+.section-description {
+
+    max-width: 600px;
+
+    margin: auto;
+
+    color: var(--gray);
+
+    font-size: 13px;
+
+    line-height: 1.9;
+
+}
+
+
+/* =========================================
+   11. ABOUT SECTION
+========================================= */
+
+.about-section {
+
+    background: #F4F5F7;
+
+}
+
+.about-grid {
+
+    display: grid;
+
+    grid-template-columns: 0.85fr 1.15fr;
+
+    gap: 75px;
+
+    align-items: center;
+
+}
+
+.about-image {
+
+    height: 480px;
+
+    position: relative;
+
+    background: #E1E5EB;
+
+    z-index: 1;
+
+}
+
+.about-image img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center 20%;
+
+}
+
+.about-image::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 100%;
+
+    height: 100%;
+
+    top: 15px;
+
+    left: 15px;
+
+    border: 2px solid var(--gold);
+
+    z-index: -1;
+
+}
+
+.about-image-label {
+
+    position: absolute;
+
+    bottom: 20px;
+
+    left: -15px;
+
+    background: var(--red);
+
+    color: #FFFFFF;
+
+    padding: 11px 22px;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.2px;
+
+}
+
+.about-tag {
+
+    color: var(--red);
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+}
+
+.about-content h3 {
+
+    font-size: 35px;
+
+    font-weight: 800;
+
+    letter-spacing: -1.5px;
+
+    line-height: 1.25;
+
+    color: var(--navy);
+
+    margin: 15px 0;
+
+}
+
+.about-content h3 span {
+
+    display: block;
+
+    color: var(--red);
+
+}
+
+.about-course {
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.8px;
+
+    color: var(--gray);
+
+    margin-bottom: 25px;
+
+}
+
+.about-text {
+
+    font-size: 13px;
+
+    color: #626E80;
+
+    margin-bottom: 15px;
+
+    text-align: justify;
+
+    line-height: 1.9;
+
+}
+
+.about-signature {
+
+    display: flex;
+
+    flex-direction: column;
+
+    border-left: 3px solid var(--gold);
+
+    padding-left: 15px;
+
+    margin-top: 28px;
+
+}
+
+.about-signature span {
+
+    color: var(--navy);
+
+    font-weight: 800;
+
+    font-size: 13px;
+
+}
+
+.about-signature small {
+
+    color: var(--gray);
+
+    font-size: 10px;
+
+}
+
+
+/* =========================================
+   12. EXPERIENCE SECTION
+========================================= */
+
+.experience-section {
+
+    background: #EAEDF2;
+
+}
+
+.experience-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 20px;
+
+}
+
+.experience-card {
+
+    background: var(--white-card);
+
+    border: 1px solid var(--border);
+
+    padding: 28px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    transition: 0.3s ease;
+
+}
+
+.experience-card:hover {
+
+    transform: translateY(-6px);
+
+    border-color: var(--gold);
+
+    box-shadow: 0 12px 30px rgba(16,27,53,0.07);
+
+}
+
+.experience-number {
+
+    position: absolute;
+
+    right: 18px;
+
+    top: 10px;
+
+    font-size: 27px;
+
+    font-weight: 800;
+
+    color: #E9EBF0;
+
+}
+
+.experience-icon {
+
+    width: 48px;
+
+    height: 48px;
+
+    background: var(--navy);
+
+    color: var(--gold-light);
+
+    display: grid;
+
+    place-items: center;
+
+    font-size: 22px;
+
+    border-radius: 4px;
+
+    margin-bottom: 20px;
+
+}
+
+.experience-card h3 {
+
+    color: var(--navy);
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    line-height: 1.5;
+
+    margin-bottom: 10px;
+
+}
+
+.experience-card p {
+
+    font-size: 12px;
+
+    color: var(--gray);
+
+    line-height: 1.9;
+
+}
+
+.experience-wide {
+
+    grid-column: 2;
+
+}
+
+
+/* =========================================
+   13. MANIFESTO SECTION
+========================================= */
+
+.manifesto-section {
+
+    background: #F4F5F7;
+
+}
+
+.manifesto-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 20px;
+
+    align-items: stretch;
+
+}
+
+.manifesto-card {
+
+    background: var(--white-card);
+
+    border: 1px solid var(--border);
+
+    padding: 27px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    transition: 0.3s ease;
+
+}
+
+.manifesto-card:hover {
+
+    transform: translateY(-6px);
+
+    box-shadow: 0 15px 35px rgba(16,27,53,0.07);
+
+}
+
+.featured-manifesto {
+
+    background: #F0F2F6;
+
+    border-top: 4px solid var(--red);
+
+}
+
+.manifesto-top {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding-bottom: 20px;
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+.manifesto-number {
+
+    font-size: 34px;
+
+    font-weight: 800;
+
+    color: var(--red);
+
+    letter-spacing: -1px;
+
+}
+
+.manifesto-icon {
+
+    width: 46px;
+
+    height: 46px;
+
+    display: grid;
+
+    place-items: center;
+
+    background: var(--navy);
+
+    color: var(--gold-light);
+
+    font-size: 22px;
+
+    border-radius: 4px;
+
+}
+
+.manifesto-content {
+
+    padding-top: 22px;
+
+}
+
+.manifesto-category {
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.2px;
+
+    color: var(--red);
+
+}
+
+.manifesto-content h3 {
+
+    font-size: 20px;
+
+    font-weight: 800;
+
+    letter-spacing: -0.6px;
+
+    line-height: 1.4;
+
+    color: var(--navy);
+
+    margin: 12px 0;
+
+}
+
+.manifesto-content p {
+
+    font-size: 12px;
+
+    color: #626E80;
+
+    line-height: 1.9;
+
+    margin-bottom: 18px;
+
+}
+
+.manifesto-content ul {
+
+    list-style: none;
+
+}
+
+.manifesto-content li {
+
+    font-size: 11px;
+
+    color: #4F5B6E;
+
+    line-height: 1.8;
+
+    padding: 11px 0 11px 20px;
+
+    border-top: 1px solid var(--border);
+
+    position: relative;
+
+}
+
+.manifesto-content li::before {
+
+    content: "✓";
+
+    position: absolute;
+
+    left: 0;
+
+    color: var(--red);
+
+    font-weight: 800;
+
+}
+
+
+/* =========================================
+   14. COMMITMENT SECTION
+========================================= */
+
+.commitment-section {
+
+    background: var(--navy);
+
+    color: #E9ECF2;
+
+    padding: 95px 0;
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+.commitment-container {
+
+    display: grid;
+
+    grid-template-columns: 1.1fr 0.9fr;
+
+    gap: 70px;
+
+    align-items: center;
+
+}
+
+.commitment-content .section-subtitle {
+
+    color: var(--gold-light);
+
+}
+
+.commitment-content h2 {
+
+    font-size: clamp(30px, 4vw, 40px);
+
+    font-weight: 800;
+
+    letter-spacing: -1.5px;
+
+    line-height: 1.35;
+
+    margin: 18px 0;
+
+    color: #F0F1F4;
+
+}
+
+.commitment-content h2 span {
+
+    color: var(--gold-light);
+
+}
+
+.commitment-content > p {
+
+    color: #C1C9D6;
+
+    font-size: 13px;
+
+    line-height: 1.9;
+
+}
+
+.commitment-points {
+
+    margin-top: 25px;
+
+}
+
+.commitment-points div {
+
+    display: flex;
+
+    gap: 15px;
+
+    align-items: center;
+
+    padding: 13px 0;
+
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+
+    font-size: 12px;
+
+    color: #D8DEE8;
+
+}
+
+.commitment-points span {
+
+    color: var(--gold-light);
+
+    font-weight: 800;
+
+}
+
+
+/* QUOTE CARD */
+
+.commitment-quote {
+
+    padding: 40px;
+
+    background: #22324F;
+
+    border: 1px solid rgba(255,255,255,0.10);
+
+    border-top: 4px solid var(--gold);
+
+}
+
+.big-quote {
+
+    font-family: Georgia, serif;
+
+    font-size: 75px;
+
+    color: var(--gold);
+
+    line-height: 1;
+
+}
+
+.commitment-quote h3 {
+
+    font-size: 25px;
+
+    font-weight: 800;
+
+    line-height: 1.6;
+
+    letter-spacing: -0.7px;
+
+    color: #F0F1F4;
+
+}
+
+.quote-divider {
+
+    width: 48px;
+
+    height: 3px;
+
+    background: var(--red);
+
+    margin: 22px 0;
+
+}
+
+.commitment-quote p {
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.8px;
+
+}
+
+.commitment-quote small {
+
+    color: var(--gold-light);
+
+    font-size: 9px;
+
+    letter-spacing: 1px;
+
+}
+
+
+/* =========================================
+   15. VOTE SECTION
+========================================= */
+
+.vote-section {
+
+    background: #EAEDF2;
+
+}
+
+.vote-box {
+
+    max-width: 760px;
+
+    margin: auto;
+
+    padding: 42px;
+
+    background: var(--white-card);
+
+    border: 1px solid var(--border);
+
+    box-shadow: 0 10px 40px rgba(16,27,53,0.05);
+
+}
+
+.vote-step {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 23px;
+
+    padding: 15px 0;
+
+}
+
+.step-number {
+
+    min-width: 46px;
+
+    height: 46px;
+
+    display: grid;
+
+    place-items: center;
+
+    background: var(--navy);
+
+    color: var(--gold-light);
+
+    font-size: 17px;
+
+    font-weight: 800;
+
+}
+
+.vote-step h3 {
+
+    color: var(--navy);
+
+    font-size: 17px;
+
+    font-weight: 700;
+
+    margin-bottom: 5px;
+
+}
+
+.vote-step p {
+
+    font-size: 12px;
+
+    color: var(--gray);
+
+    line-height: 1.8;
+
+}
+
+.step-divider {
+
+    width: 1px;
+
+    height: 25px;
+
+    background: var(--gold);
+
+    margin-left: 23px;
+
+}
+
+.vote-button {
+
+    width: 100%;
+
+    margin-top: 30px;
+
+    padding: 17px;
+
+    font-size: 11px;
+
+}
+
+.vote-note {
+
+    text-align: center;
+
+    margin-top: 15px;
+
+    font-size: 11px;
+
+    color: var(--gray);
+
+}
+
+
+/* =========================================
+   16. FINAL SECTION
+========================================= */
+
+.final-section {
+
+    padding: 90px 0;
+
+    text-align: center;
+
+    color: #E9ECF2;
+
+    background: var(--navy);
+
+    border-bottom: 5px solid var(--gold);
+
+}
+
+.final-label {
+
+    font-size: 10px;
+
+    letter-spacing: 2.5px;
+
+    font-weight: 800;
+
+    color: var(--gold-light);
+
+}
+
+.final-content h2 {
+
+    font-size: clamp(30px, 5vw, 48px);
+
+    font-weight: 800;
+
+    letter-spacing: -1.5px;
+
+    line-height: 1.4;
+
+    margin: 20px 0;
+
+    color: #F0F1F4;
+
+}
+
+.final-content h2 span {
+
+    display: block;
+
+    color: var(--gold-light);
+
+}
+
+.final-content > p {
+
+    font-size: 10px;
+
+    letter-spacing: 1.2px;
+
+    color: #C1C9D6;
+
+    margin-bottom: 30px;
+
+}
+
+.final-content h3 {
+
+    font-size: 17px;
+
+    font-weight: 800;
+
+}
+
+.final-course {
+
+    display: block;
+
+    color: var(--gold-light);
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    margin: 8px 0 28px;
+
+}
+
+.btn-light {
+
+    background: #E8EAF0;
+
+    color: var(--navy);
+
+    padding: 15px 34px;
+
+}
+
+.btn-light:hover {
+
+    background: var(--gold);
+
+    transform: translateY(-3px);
+
+}
+
+
+/* =========================================
+   17. FOOTER
+========================================= */
+
+.footer {
+
+    background: var(--navy-dark);
+
+    color: #E9ECF2;
+
+    padding: 28px 0;
+
+}
+
+.footer-content {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 25px;
+
+}
+
+.footer-brand h3 {
+
+    color: var(--gold-light);
+
+    font-size: 23px;
+
+    font-weight: 800;
+
+}
+
+.footer-brand p,
+.footer-copy p {
+
+    font-size: 9px;
+
+    letter-spacing: 0.7px;
+
+    color: #AEB8CB;
+
+}
+
+.footer-copy {
+
+    text-align: right;
+
+}
+
+
+/* =========================================
+   18. BACK TO TOP
+========================================= */
+
+.back-to-top {
+
+    position: fixed;
+
+    right: 24px;
+
+    bottom: 24px;
+
+    width: 44px;
+
+    height: 44px;
+
+    border: none;
+
+    background: var(--red);
+
+    color: #FFFFFF;
+
+    font-size: 22px;
+
+    cursor: pointer;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform: translateY(10px);
+
+    transition: 0.3s;
+
+    z-index: 900;
+
+}
+
+.back-to-top.show {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transform: translateY(0);
+
+}
+
+.back-to-top:hover {
+
+    background: var(--navy);
+
+}
+
+
+/* =========================================
+   19. SCROLL ANIMATION
+========================================= */
+
+.experience-card,
+.manifesto-card,
+.about-content,
+.about-image,
+.section-heading,
+.vote-box,
+.commitment-content,
+.commitment-quote {
+
+    opacity: 0;
+
+    transform: translateY(22px);
+
+    transition:
+        opacity 0.65s ease,
+        transform 0.65s ease;
+
+}
+
+.reveal {
+
+    opacity: 1 !important;
+
+    transform: translateY(0) !important;
+
+}
+
+
+/* =========================================
+   20. TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 950px) {
+
+    .nav-menu {
+
+        gap: 15px;
+
+    }
+
+    .nav-link {
+
+        font-size: 10px;
+
+    }
+
+    .brand-logos {
+
+        gap: 10px;
+
+    }
+
+    .brand-logos .logo-kpt {
+
+        width: 120px;
+
+    }
+
+    .brand-logos .logo-politeknik {
+
+        width: 78px;
+
+    }
+
+    .hero-container {
+
+        gap: 35px;
+
+    }
+
+    .hero h1 {
+
+        font-size: 45px;
+
+    }
+
+    .about-grid {
+
+        gap: 45px;
+
+    }
+
+    .manifesto-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+    .manifesto-card:last-child {
+
+        grid-column: 1 / -1;
+
+    }
+
+    .commitment-container {
+
+        gap: 35px;
+
+    }
+
+}
+
+
+/* =========================================
+   21. MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 700px) {
+
+
+    /* HEADER */
+
+    .header {
+
+        height: 72px;
+
+    }
+
+    .header.scrolled {
+
+        height: 68px;
+
+    }
+
+    .brand-logos {
+
+        gap: 9px;
+
+    }
+
+    .brand-logos .logo-kpt {
+
+        width: 105px;
+
+        height: 38px;
+
+    }
+
+    .brand-logos .logo-politeknik {
+
+        width: 68px;
+
+        height: 38px;
+
+    }
+
+    .logo-divider {
+
+        height: 29px;
+
+    }
+
+
+    /* MOBILE MENU */
+
+    .menu-toggle {
+
+        display: block;
+
+        z-index: 1001;
+
+    }
+
+    .nav-menu {
+
+        position: absolute;
+
+        top: 72px;
+
+        left: 0;
+
+        width: 100%;
+
+        background: #F8F9FB;
+
+        padding: 25px 5%;
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 20px;
+
+        border-bottom: 1px solid var(--border);
+
+        box-shadow: 0 15px 25px rgba(0,0,0,0.08);
+
+        transform: translateY(-12px);
+
+        opacity: 0;
+
+        visibility: hidden;
+
+        pointer-events: none;
+
+        transition: 0.3s;
+
+    }
+
+    .nav-menu.open {
+
+        transform: translateY(0);
+
+        opacity: 1;
+
+        visibility: visible;
+
+        pointer-events: auto;
+
+    }
+
+    .nav-link {
+
+        font-size: 11px;
+
+    }
+
+    .nav-vote {
+
+        text-align: center;
+
+    }
+
+
+    /* HERO */
+
+    .hero {
+
+        padding-top: 115px;
+
+        min-height: auto;
+
+    }
+
+    .hero-container {
+
+        grid-template-columns: 1fr;
+
+        gap: 45px;
+
+        padding-bottom: 100px;
+
+    }
+
+    .hero h1 {
+
+        font-size: 42px;
+
+    }
+
+    .hero-institution {
+
+        font-size: 11px;
+
+    }
+
+    .hero-polytechnic {
+
+        font-size: 10px;
+
+    }
+
+    .hero-description {
+
+        font-size: 10px;
+
+    }
+
+    .hero-image-wrapper {
+
+        width: 90%;
+
+        margin: 0 auto;
+
+    }
+
+    .hero-image {
+
+        height: 430px;
+
+    }
+
+    .hero-bottom-inner {
+
+        flex-direction: column;
+
+        gap: 5px;
+
+        text-align: center;
+
+        font-size: 8px;
+
+    }
+
+
+    /* GENERAL */
+
+    .section {
+
+        padding: 75px 0;
+
+    }
+
+    .section-heading {
+
+        margin-bottom: 40px;
+
+    }
+
+    .section-heading h2 {
+
+        font-size: 32px;
+
+    }
+
+
+    /* ABOUT */
+
+    .about-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 45px;
+
+    }
+
+    .about-image {
+
+        height: 420px;
+
+        max-width: 380px;
+
+        width: 90%;
+
+        margin: auto;
+
+    }
+
+    .about-content h3 {
+
+        font-size: 31px;
+
+    }
+
+
+    /* EXPERIENCE */
+
+    .experience-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+
+        gap: 13px;
+
+    }
+
+    .experience-card {
+
+        padding: 19px;
+
+    }
+
+    .experience-card h3 {
+
+        font-size: 14px;
+
+    }
+
+    .experience-card p {
+
+        font-size: 11px;
+
+    }
+
+    .experience-wide {
+
+        grid-column: 1 / -1;
+
+    }
+
+
+    /* MANIFESTO */
+
+    .manifesto-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .manifesto-card:last-child {
+
+        grid-column: auto;
+
+    }
+
+    .manifesto-card {
+
+        padding: 24px;
+
+    }
+
+
+    /* COMMITMENT */
+
+    .commitment-section {
+
+        padding: 75px 0;
+
+    }
+
+    .commitment-container {
+
+        grid-template-columns: 1fr;
+
+        gap: 40px;
+
+    }
+
+    .commitment-content h2 {
+
+        font-size: 31px;
+
+    }
+
+    .commitment-quote {
+
+        padding: 28px;
+
+    }
+
+    .commitment-quote h3 {
+
+        font-size: 23px;
+
+    }
+
+
+    /* VOTE */
+
+    .vote-box {
+
+        padding: 25px 20px;
+
+    }
+
+    .vote-step {
+
+        gap: 15px;
+
+    }
+
+    .vote-step h3 {
+
+        font-size: 15px;
+
+    }
+
+
+    /* FINAL */
+
+    .final-section {
+
+        padding: 75px 0;
+
+    }
+
+
+    /* FOOTER */
+
+    .footer-content {
+
+        flex-direction: column;
+
+        text-align: center;
+
+    }
+
+    .footer-copy {
+
+        text-align: center;
+
+    }
+
+}
+
+
+/* =========================================
+   22. SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+
+    .brand-logos .logo-kpt {
+
+        width: 90px;
+
+    }
+
+    .brand-logos .logo-politeknik {
+
+        width: 57px;
+
+    }
+
+    .hero h1 {
+
+        font-size: 35px;
+
+    }
+
+    .experience-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .experience-wide {
+
+        grid-column: auto;
+
+    }
+
+    .hero-slogan p {
+
+        font-size: 10px;
+
+    }
+
+}
+
+
+/* =========================================
+   23. ACCESSIBILITY
+========================================= */
+
+a:focus-visible,
+button:focus-visible {
+
+    outline: 3px solid var(--gold);
+
+    outline-offset: 4px;
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        scroll-behavior: auto !important;
+
+        animation-duration: 0.01ms !important;
+
+        transition-duration: 0.01ms !important;
+
+    }
+
+    .experience-card,
+    .manifesto-card,
+    .about-content,
+    .about-image,
+    .section-heading,
+    .vote-box,
+    .commitment-content,
+    .commitment-quote {
+
+        opacity: 1;
+
+        transform: none;
+
+    }
+
+}
+
+
+
+/* =========================================
+   24. MOBILE USABILITY REFINEMENTS
+   Additional responsive fixes — original design preserved
+========================================= */
+
+/* Prevent fixed header from covering section headings */
+html {
+    scroll-padding-top: 82px;
+}
+
+section[id] {
+    scroll-margin-top: 82px;
+}
+
+/* Make tap targets comfortable */
+.nav-link,
+.nav-vote,
+.btn,
+.back-to-top {
+    -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 700px) {
+
+    .container {
+        width: min(100% - 36px, 560px);
+    }
+
+    /* Header and mobile navigation */
+    .header,
+    .header.scrolled {
+        height: 68px;
+    }
+
+    .navbar {
+        min-height: 68px;
+    }
+
+    .brand-logos {
+        gap: 8px;
+        max-width: calc(100% - 55px);
+    }
+
+    .brand-logos .logo-kpt {
+        width: clamp(82px, 25vw, 105px);
+        height: 34px;
+    }
+
+    .brand-logos .logo-politeknik {
+        width: clamp(54px, 17vw, 68px);
+        height: 34px;
+    }
+
+    .logo-divider {
+        height: 25px;
+    }
+
+    .menu-toggle {
+        min-width: 44px;
+        min-height: 44px;
+        display: grid;
+        place-content: center;
+        padding: 7px;
+    }
+
+    .menu-toggle span {
+        width: 24px;
+        margin: 4px 0;
+    }
+
+    .nav-menu {
+        top: 68px;
+        max-height: calc(100dvh - 68px);
+        overflow-y: auto;
+        padding: 18px 20px 22px;
+        gap: 0;
+    }
+
+    .nav-link {
+        display: block;
+        min-height: 44px;
+        padding: 11px 2px;
+        font-size: 12px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-link::after {
+        display: none;
+    }
+
+    .nav-vote {
+        display: block;
+        min-height: 46px;
+        margin-top: 14px;
+        padding: 13px 16px;
+        font-size: 11px;
+    }
+
+    /* Hero: reduce excess height and improve text wrapping */
+    .hero {
+        padding-top: 105px;
+    }
+
+    .hero-container {
+        gap: 34px;
+        padding-bottom: 88px;
+    }
+
+    .election-label {
+        gap: 9px;
+        margin-bottom: 18px;
+        font-size: 9px;
+        letter-spacing: 1.5px;
+        line-height: 1.6;
+    }
+
+    .label-line {
+        flex: 0 0 24px;
+        width: 24px;
+    }
+
+    .hero-institution {
+        font-size: 10px;
+        letter-spacing: 1px;
+        line-height: 1.6;
+    }
+
+    .hero-polytechnic {
+        font-size: 9px;
+        letter-spacing: 0.7px;
+        line-height: 1.6;
+        margin-bottom: 18px;
+    }
+
+    .hero h1 {
+        font-size: clamp(36px, 10vw, 48px);
+        letter-spacing: -1.5px;
+        line-height: 1.12;
+        margin-bottom: 16px;
+        overflow-wrap: anywhere;
+    }
+
+    .hero-course {
+        font-size: 10px;
+        letter-spacing: 0.6px;
+    }
+
+    .candidate-position {
+        gap: 10px;
+        margin-top: 18px;
+        font-size: 10px;
+        letter-spacing: 1px;
+        line-height: 1.6;
+    }
+
+    .position-line {
+        flex: 0 0 3px;
+        height: 22px;
+    }
+
+    .hero-slogan {
+        margin-top: 22px;
+        padding: 13px 14px;
+        gap: 8px;
+    }
+
+    .quote-mark {
+        flex: 0 0 auto;
+        font-size: 32px;
+    }
+
+    .hero-slogan p {
+        font-size: 10px;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+    }
+
+    .hero-actions {
+        gap: 10px;
+        margin-top: 25px;
+    }
+
+    .btn {
+        min-height: 46px;
+        padding: 13px 17px;
+        font-size: 10px;
+    }
+
+    /* Candidate image: avoid an overly tall image on phones */
+    .hero-image-wrapper {
+        width: calc(100% - 12px);
+        max-width: 390px;
+        margin: 0 auto;
+    }
+
+    .image-decoration {
+        top: -10px;
+        right: -10px;
+    }
+
+    .hero-image {
+        height: clamp(300px, 105vw, 410px);
+    }
+
+    .hero-image img {
+        object-position: center 18%;
+    }
+
+    .candidate-image-caption {
+        padding: 13px 16px;
+        gap: 11px;
+    }
+
+    .candidate-image-caption h3 {
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    .candidate-image-caption p {
+        font-size: 8px;
+        line-height: 1.6;
+    }
+
+    .hero-bottom-inner {
+        padding: 12px 0;
+        line-height: 1.7;
+        letter-spacing: 0.8px;
+    }
+
+    /* Consistent section spacing */
+    .section {
+        padding: 62px 0;
+    }
+
+    .section-heading {
+        margin-bottom: 32px;
+    }
+
+    .section-subtitle {
+        font-size: 9px;
+        letter-spacing: 1.8px;
+    }
+
+    .section-heading h2 {
+        font-size: clamp(27px, 8vw, 34px);
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+    }
+
+    .section-description {
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    /* Profile */
+    .about-grid {
+        gap: 34px;
+    }
+
+    .about-image {
+        width: calc(100% - 12px);
+        max-width: 350px;
+        height: clamp(300px, 100vw, 390px);
+    }
+
+    .about-image::after {
+        top: 10px;
+        left: 10px;
+    }
+
+    .about-image-label {
+        left: -8px;
+        bottom: 14px;
+        padding: 9px 14px;
+        font-size: 9px;
+    }
+
+    .about-content h3 {
+        font-size: clamp(27px, 8vw, 32px);
+        line-height: 1.2;
+    }
+
+    .about-course {
+        font-size: 9px;
+        line-height: 1.7;
+        margin-bottom: 18px;
+    }
+
+    .about-text {
+        font-size: 12px;
+        line-height: 1.85;
+        text-align: left;
+    }
+
+    .about-signature {
+        margin-top: 22px;
+    }
+
+    /* Experience cards: two columns, then one on very narrow screens */
+    .experience-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .experience-card {
+        min-width: 0;
+        padding: 17px 14px;
+    }
+
+    .experience-number {
+        top: 8px;
+        right: 10px;
+        font-size: 21px;
+    }
+
+    .experience-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 19px;
+        margin-bottom: 14px;
+    }
+
+    .experience-card h3 {
+        font-size: 12px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .experience-card p {
+        font-size: 10px;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+    }
+
+    .experience-wide {
+        grid-column: 1 / -1;
+    }
+
+    /* Manifesto cards */
+    .manifesto-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .manifesto-card,
+    .featured-manifesto {
+        min-width: 0;
+        padding: 21px 18px;
+    }
+
+    .manifesto-top {
+        padding-bottom: 15px;
+    }
+
+    .manifesto-number {
+        font-size: 29px;
+    }
+
+    .manifesto-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 20px;
+    }
+
+    .manifesto-content {
+        padding-top: 17px;
+    }
+
+    .manifesto-content h3 {
+        font-size: 18px;
+        line-height: 1.4;
+    }
+
+    .manifesto-content p {
+        font-size: 11px;
+        line-height: 1.8;
+    }
+
+    .manifesto-content li {
+        font-size: 11px;
+        line-height: 1.75;
+        padding: 10px 0 10px 19px;
+        overflow-wrap: anywhere;
+    }
+
+    /* Commitment and quote */
+    .commitment-section {
+        padding: 62px 0;
+    }
+
+    .commitment-container {
+        gap: 28px;
+    }
+
+    .commitment-content h2 {
+        font-size: clamp(27px, 8vw, 33px);
+        line-height: 1.35;
+    }
+
+    .commitment-content > p {
+        font-size: 12px;
+    }
+
+    .commitment-points div {
+        align-items: flex-start;
+        gap: 12px;
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    .commitment-quote {
+        padding: 23px 20px;
+    }
+
+    .big-quote {
+        font-size: 55px;
+    }
+
+    .commitment-quote h3 {
+        font-size: clamp(19px, 6vw, 23px);
+        line-height: 1.5;
+    }
+
+    /* Voting steps */
+    .vote-box {
+        padding: 22px 17px;
+    }
+
+    .vote-step {
+        gap: 13px;
+        padding: 13px 0;
+    }
+
+    .step-number {
+        flex: 0 0 40px;
+        min-width: 40px;
+        height: 40px;
+        font-size: 15px;
+    }
+
+    .vote-step h3 {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .vote-step p {
+        font-size: 11px;
+        line-height: 1.75;
+        overflow-wrap: anywhere;
+    }
+
+    .step-divider {
+        margin-left: 19px;
+    }
+
+    .vote-button {
+        min-height: 48px;
+        padding: 14px;
+        font-size: 10px;
+    }
+
+    .vote-note {
+        font-size: 10px;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+    }
+
+    /* Final call-to-action */
+    .final-section {
+        padding: 62px 0;
+    }
+
+    .final-content h2 {
+        font-size: clamp(27px, 8vw, 36px);
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    .final-content > p {
+        font-size: 9px;
+        line-height: 1.7;
+    }
+
+    .final-content h3 {
+        font-size: 15px;
+        overflow-wrap: anywhere;
+    }
+
+    .final-course {
+        font-size: 9px;
+        line-height: 1.7;
+    }
+
+    .btn-light {
+        min-height: 48px;
+    }
+
+    /* Footer and back-to-top */
+    .footer {
+        padding: 23px 0;
+    }
+
+    .footer-content {
+        gap: 12px;
+        align-items: center;
+    }
+
+    .footer-brand h3 {
+        font-size: 20px;
+    }
+
+    .footer-brand p,
+    .footer-copy p {
+        font-size: 8px;
+        line-height: 1.7;
+    }
+
+    .back-to-top {
+        right: 14px;
+        bottom: 14px;
+        width: 42px;
+        height: 42px;
+    }
+
+    /* Avoid motion effects on touch devices */
+    .experience-card:hover,
+    .manifesto-card:hover,
+    .btn-primary:hover,
+    .btn-light:hover {
+        transform: none;
+    }
+}
+
+/* Narrow phones */
+@media (max-width: 390px) {
+
+    .container {
+        width: calc(100% - 30px);
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+    }
+
+    .experience-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .experience-wide {
+        grid-column: auto;
+    }
+
+    .hero-image {
+        height: 310px;
+    }
+
+    .about-image {
+        height: 310px;
+    }
+
+    .candidate-position {
+        align-items: flex-start;
+    }
+}
+
+/* Reduced motion and reveal fallback */
+@media (prefers-reduced-motion: reduce) {
+    .nav-menu,
+    .experience-card,
+    .manifesto-card,
+    .btn,
+    .back-to-top {
+        transition: none !important;
+    }
+}
